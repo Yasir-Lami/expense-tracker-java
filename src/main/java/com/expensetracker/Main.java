@@ -1,17 +1,28 @@
 package com.expensetracker;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import com.expensetracker.database.DatabaseConnection;
+import com.expensetracker.database.H2ConsoleServer;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+import java.sql.Connection;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        H2ConsoleServer.startConsole();
+
+        System.out.println("Application gestartet");
+
+        /*Connection connection = DatabaseConnection.getConnection();
+
+        if (connection != null) {
+            System.out.println("Connection gestartet");
+        }else {
+            System.out.println("Connection nicht gestartet");
         }
+         */
+
+        DatabaseConnection.createTables();
     }
 }
+
